@@ -1,0 +1,30 @@
+{
+  "assistant_name": "Astra Academic Assistant",
+  "student_name": "Student",
+  "speech_rate": 175,
+  "search_engine": "https://www.google.com/search?q={query}",
+  "college_website": "https://www.example.edu",
+  "notes_folder": "notes",
+  "notes": {
+    "dbms": "notes/dbms.pdf",
+    "computer networks": "notes/computer_networks.pdf",
+    "python": "notes/python_notes.pdf"
+  },
+  "apps": {
+    "vs code": {
+      "darwin": "Visual Studio Code",
+      "windows": "Visual Studio Code",
+      "linux": "code"
+    },
+    "calculator": {
+      "darwin": "Calculator",
+      "windows": "calc.exe",
+      "linux": "gnome-calculator"
+    }
+  },
+  "reminder_storage": "json",
+  "reminders_json": "reminders.json",
+  "reminders_sqlite": "reminders.db",
+  "openai_enabled": false,
+  "openai_model": "gpt-4o-mini"
+}
