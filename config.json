@@ -2,6 +2,14 @@
   "assistant_name": "Astra Academic Assistant",
   "student_name": "Student",
   "speech_rate": 175,
+  "auto_train_on_first_run": true,
+  "voice_profile_path": "voice_profile.json",
+  "ambient_calibration_seconds": 1.2,
+  "training_timeout": 8,
+  "listen_timeout": 8,
+  "phrase_time_limit": 10,
+  "pause_threshold": 0.8,
+  "quiet_retry_hint_after": 2,
   "search_engine": "https://www.google.com/search?q={query}",
   "college_website": "https://www.example.edu",
   "notes_folder": "notes",
@@ -11,6 +19,19 @@
     "python": "notes/python_notes.pdf"
   },
   "apps": {
+    "chrome": {
+      "darwin": "Google Chrome",
+      "windows": "chrome.exe",
+      "linux": "google-chrome"
+    },
+    "safari": {
+      "darwin": "Safari"
+    },
+    "terminal": {
+      "darwin": "Terminal",
+      "windows": "cmd.exe",
+      "linux": "gnome-terminal"
+    },
     "vs code": {
       "darwin": "Visual Studio Code",
       "windows": "Visual Studio Code",

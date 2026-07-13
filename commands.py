@@ -6,12 +6,12 @@ from dataclasses import dataclass
 from datetime import datetime
 import os
 from pathlib import Path
-import platform
 import subprocess
 import sys
 from urllib.parse import quote_plus
 import webbrowser
 
+from os_adapter import launch_app
 from reminders import (
     ReminderStore,
     build_reminder_store,
@@ -76,7 +76,7 @@ class CommandProcessor:
     def _help_text(self) -> str:
         return (
             "Try: open Google, search machine learning, what is artificial intelligence, "
-            "explain neural networks, open my DBMS notes, open VS Code, "
+            "explain neural networks, open Chrome, open my DBMS notes, open VS Code, "
             "set reminder for assignment at 6 PM, list reminders, or check reminders."
         )
 
@@ -162,32 +162,10 @@ class CommandProcessor:
             notes_folder = self.base_dir / self.config.get("notes_folder", "notes")
             return self._open_path(notes_folder, "notes folder")
 
-        return f"I do not have an open command configured for {clean_target}."
+        return self._open_app(clean_target)
 
     def _open_app(self, target: str) -> str | None:
-        apps = self.config.get("apps", {})
-        for alias, command in apps.items():
-            if alias.lower() != target:
-                continue
-
-            system_name = platform.system().lower()
-            launch_target = command.get(system_name) if isinstance(command, dict) else command
-            if not launch_target:
-                return f"{alias} is not configured for this operating system."
-
-            try:
-                if system_name == "darwin":
-                    subprocess.Popen(["open", "-a", launch_target])
-                elif system_name == "windows":
-                    os.startfile(launch_target)  # type: ignore[attr-defined]
-                else:
-                    subprocess.Popen([launch_target])
-            except OSError as exc:
-                return f"I could not open {alias}: {exc}"
-
-            return f"Opening {alias}."
-
-        return None
+        return launch_app(target, self.config)
 
     def _open_path(self, path: Path, label: str) -> str:
         if not path.exists():

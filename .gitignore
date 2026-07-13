@@ -4,5 +4,7 @@ __pycache__/
 .venv/
 venv/
 .env
+voice_profile.json
 reminders.db
 *.log
+bootstrap.log

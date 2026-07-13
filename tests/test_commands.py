@@ -49,6 +49,16 @@ class CommandProcessorTests(unittest.TestCase):
         self.assertEqual(len(reminders), 1)
         self.assertEqual(reminders[0].task, "assignment")
 
+    @patch("os_adapter.platform.system", return_value="Darwin")
+    @patch("os_adapter.subprocess.Popen")
+    def test_open_chrome_uses_macos_app_launcher(self, popen_mock, _system_mock):
+        with tempfile.TemporaryDirectory() as tmp:
+            processor = CommandProcessor(make_config(), tmp)
+            result = processor.handle("open Chrome")
+
+        self.assertEqual(result.response, "Opening Google Chrome.")
+        popen_mock.assert_called_once_with(["open", "-a", "Google Chrome"])
+
 
 if __name__ == "__main__":
     unittest.main()
