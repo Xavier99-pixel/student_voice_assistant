@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict
 from datetime import datetime
+import errno
 import json
 from pathlib import Path
 import statistics
@@ -63,7 +64,15 @@ def load_voice_profile(base_dir: str | Path, config: dict) -> VoiceProfile | Non
 
 def save_voice_profile(base_dir: str | Path, config: dict, profile: VoiceProfile) -> Path:
     path = profile_path(base_dir, config)
-    path.write_text(json.dumps(profile.to_dict(), indent=2) + "\n", encoding="utf-8")
+    try:
+        path.write_text(json.dumps(profile.to_dict(), indent=2) + "\n", encoding="utf-8")
+    except OSError as exc:
+        if exc.errno == errno.ENOSPC:
+            raise RuntimeError(
+                "Your Mac is out of storage, so I could not save the voice profile. "
+                "Free at least 1 GB, then click Train again."
+            ) from exc
+        raise
     return path
 
 
